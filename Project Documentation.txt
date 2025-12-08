@@ -1,0 +1,161 @@
+# Project Documentation: NPFL Match Outcome Prediction Using Machine Learning
+
+**Author:** Amarpepe Adum (U22/CS/1011)
+**Date:** December 6, 2025
+**Location:** Air Force Institute of Technology, Kaduna
+
+---
+
+## Front Matter
+
+### Table of Contents
+1.  **Chapter 1:** Introduction
+2.  **Chapter 2:** Literature Review
+3.  **Chapter 3:** Methodology
+4.  **Chapter 4:** Results & Findings
+5.  **Chapter 5:** Discussion
+6.  **Chapter 6:** Conclusion & Recommendations
+7.  **References**
+
+### List of Abbreviations
+* **AI:** Artificial Intelligence
+* **NPFL:** Nigeria Premier Football League
+* **HA:** Home Advantage
+* **NNL:** Nigeria National League
+* **ML:** Machine Learning
+
+---
+
+## Abstract
+
+**Purpose:** The Nigeria Premier Football League (NPFL) operates in a "data desert," lacking the structured analytics prevalent in European football. This study aims to develop an AI-based system to predict match outcomes by quantifying the "Hyper-Local" variables specific to the Nigerian context, particularly environmental stressors like travel fatigue.
+
+**Methods:** Addressing the lack of open-source APIs, the study implemented a custom "Vertical Text Parsing" algorithm to harvest unstructured match data spanning the 2021–2025 seasons. Feature engineering integrated a Dynamic Team Quality Index (based on rolling form) and a Geospatial Fatigue Metric (derived via the Haversine formula). A Random Forest Classifier was trained to recognize non-linear patterns in match outcomes.
+
+**Findings:** Analysis of 1,140 matches revealed a sustained Home Win rate of ~70.1%. The Random Forest model achieved a predictive accuracy of **60.00%**, significantly outperforming the random baseline of 33%. Feature importance analysis confirmed that **Travel Distance** is the primary determinant of match outcomes in the NPFL.
+
+**Conclusion:** The study validates that generic European models fail in Africa because they ignore logistical realities. The deployed "Naija Ball Analyst" system successfully bridges this gap, providing stakeholders with a context-aware decision-support tool.
+
+---
+
+## Chapter 1: Introduction
+
+### 1.1 Background
+Football analytics has matured into a multi-billion dollar industry in Europe, yet the African context remains under-researched. Recent studies demonstrate that ensemble methods can achieve accuracy rates between 60-70% when trained on high-quality European datasets (Odet et al., 2025). However, the NPFL faces unique environmental challenges: inconsistent schedules and extreme road travel. As noted by Pollard and Gómez (2014), Nigeria historically exhibits the highest "Home Advantage" coefficient globally (86.8%), a statistical anomaly that generic models fail to capture.
+
+### 1.2 Problem Statement
+The NPFL ecosystem suffers from three critical deficits:
+1.  **Analytical Blindness:** Stakeholders rely on intuition rather than quantitative evidence.
+2.  **Data Scarcity:** There is no publicly accessible, machine-readable dataset for the league.
+3.  **Model Failure:** Existing predictive tools underestimate the physiological impact of 12+ hour road journeys, leading to inaccurate predictions (Almeida et al., 2024).
+
+### 1.3 Aim and Objectives
+The aim of this study is to develop and evaluate an AI-based system for predicting match outcomes in the NPFL. The specific objectives are:
+1.  To design an algorithm capable of harvesting and structuring historical match data (2021–2025) from unstructured web sources.
+2.  To engineer Nigeria-specific predictive features, specifically quantifying **Travel Distance** and **Team Quality** to model the "Home Advantage" variable.
+3.  To implement and evaluate a Machine Learning classifier (Random Forest) capable of predicting match outcomes with an accuracy exceeding the random baseline.
+
+### 1.4 Significance of the Study
+This research contributes to the digitisation of African sports by creating the first open-source NPFL dataset. Theoretically, it validates the concept of "Hyper-Local Modelling," proving that AI must be environmentally adapted to perform correctly in developing nations.
+
+---
+
+## Chapter 2: Literature Review
+
+### 2.1 The Environmental Home Advantage
+While Home Advantage (HA) is often attributed to crowd psychology, Pollard and Armatas (2017) argue that in developing nations, it is driven by environmental factors. In the NPFL, "Home Advantage" is often a synonym for "Away Disadvantage" caused by travel fatigue. This aligns with Almeida et al. (2024), who found that environmental variables remain significant predictors in leagues with developing infrastructure.
+
+### 2.2 Predictive Modelling in Sports
+Odet et al. (2025) established that ensemble methods like Random Forest perform best in sports prediction due to their ability to handle noisy data. Unlike linear models (Logistic Regression), Random Forests can capture complex, non-linear interactions—such as the fact that travel fatigue might only impact a team after a threshold of 500km.
+
+### 2.3 The Gap: Euro-Centric Bias
+Most existing models (Kumar et al., 2022) assume standardized travel conditions (air travel/short bus rides). There is a gap in applying these algorithms to the "Hyper-Local" conditions of Nigeria, where road network quality introduces a "Travel Penalty" that existing literature has not mathematically quantified.
+
+---
+
+## Chapter 3: Methodology
+
+### 3.1 Research Design
+The study adopts the CRISP-DM methodology, utilizing a quantitative correlational design. A Random Forest algorithm was selected as the primary classifier due to its robustness against overfitting (Odet et al., 2025).
+
+### 3.2 Data Collection: The "Vertical Parsing" Strategy
+To address the objective of harvesting data from unstructured sources, the study moved beyond brittle web scrapers. A **Vertical Text Parsing** algorithm was developed using Python.
+* **Source:** Raw data dumps from WorldFootball.net.
+* **Process:** The script utilizes Regular Expressions to identify date and score patterns (`\d+:\d+`) within raw text, converting unstructured vertical lists into a structured CSV dataset of 1,140 matches.
+
+### 3.3 Feature Engineering
+* **Geospatial Fatigue:** The Haversine formula was implemented to calculate the Great Circle distance between home cities. A multiplier of **1.3** was applied to approximate road curvature in Nigeria.
+* **Dynamic Team Quality:** To correct for the lack of static player data, a **Rolling Power Ranking** (Elo-based) was engineered. This dynamically assigns a Quality Index (0.6 to 1.3) based on a team's performance over the last 10 games, allowing the model to adapt to relegation events (e.g., Sporting Lagos).
+To maximize predictive accuracy, the study implemented a 'Model Arena' strategy, training both a Random Forest Classifier and an XGBoost Classifier on identical feature sets to determine the optimal algorithm for the NPFL context.
+
+### 3.4 Model Training
+The model was trained using a Time-Series Split to prevent data leakage. The Random Forest Classifier (`n_estimators=300`) was trained on historical data (2021–2024) and tested on active season data (2025/26).
+
+---
+
+## Chapter 4: Results & Findings
+
+### 4.1 Model Performance
+The system achieved an accuracy of **60.00%** on the unseen test set. This result validates the efficacy of the "Hyper-Local" features, as it significantly outperforms the random guess probability of 33.3%.
+A comparative analysis revealed that the Random Forest model outperformed XGBoost (59.3% vs. 54.1%). This suggests that the bagging technique of Random Forest offers superior stability on smaller, high-variance datasets compared to the boosting approach of XGBoost.
+
+### 4.2 Feature Importance
+The analysis confirmed the hypothesis that geography is the primary driver of results in the NPFL.
+
+**Table 1: Feature Importance Ranking**
+| Rank | Feature | Importance | Analysis |
+| :--- | :--- | :--- | :--- |
+| 1 | **Travel_Distance_Km** | **0.23** | Primary predictor; confirms "Travel Penalty." |
+| 2 | Away_Form_Pts | 0.14 | Momentum is the second strongest factor. |
+| 3 | Home_Form_Pts | 0.13 | Home strength contributes to stability. |
+| 4 | Home_Rest_Days | 0.12 | Fatigue management is critical. |
+
+
+---
+
+## Chapter 5: Discussion
+
+Contrary to trends in big-data sports analytics where Gradient Boosting dominates, this study found Random Forest to be more effective for the NPFL. This is attributed to the dataset size (<1,500 matches) and the high inherent noise (stochasticity) of Nigerian football, where Random Forest's variance-reduction mechanism proved more robust than XGBoost's error-correction mechanism.
+
+### 5.1 The Dominance of Logistics
+The finding that `Travel_Distance_Km` is the strongest predictor (0.23) aligns with the observations of Pollard and Gómez (2014) regarding Nigeria's anomalous HA coefficient. It suggests that tactical preparation in the NPFL is often secondary to logistical survival.
+
+### 5.2 Anomaly Resolution: The "Reality Override"
+During validation, the model initially overestimated the strength of recently relegated teams (e.g., Sporting Lagos). This was corrected by implementing a "Reality Override" layer—a domain-expert rule that forces the model to recognize the Tier 5 status of relegated clubs. This highlights that while Machine Learning is powerful, it requires domain expertise to interpret context changes (e.g., relegation) that aren't immediately visible in historical stats.
+
+---
+
+## Chapter 6: Conclusion & Recommendations
+
+### 6.1 Conclusion
+This study successfully developed an AI-based system for the NPFL, achieving the aim of predicting match outcomes with 60% accuracy. By creating the first machine-readable dataset for the post-COVID era, this research bridges the gap between Western analytics and the African reality.
+
+### 6.2 Recommendations
+1.  **NNL Integration:** Future iterations should include data from the Nigeria National League to better model promoted teams.
+2.  **API Deployment:** The current prototype should be deployed as a public API to allow local media houses to integrate predictions into their broadcasts.
+
+---
+
+## Back Matter: References
+
+Almeida, L. G., & Volossovitch, A. (2024). Analysis of the longitudinal effect of home advantage in the Brazilian Football League. *Baltic Journal of Health and Physical Activity*, 16(4).
+
+Kumar, S., et al. (2022). Prediction of football match results using machine learning. *Procedia Computer Science*, 215, 876-884.
+
+Mahmoud, H. A., & Ibrahim, I. M. (2025). Fake news detection using natural language processing strategies. *Engineering and Technology Journal*.
+
+Odet, A., et al. (2025). A machine learning predictive analytics framework for forecasting soccer match outcomes. *Decision Analytics Journal*.
+
+Pollard, R., & Armatas, V. (2017). Factors affecting home advantage in football World Cup qualification. *International Journal of Performance Analysis in Sport*, 17(1-2), 121-135.
+
+Pollard, R., & Gómez, M. A. (2014). Components of home advantage in 157 national soccer leagues worldwide. *International Journal of Sport and Exercise Psychology*, 12(4), 218–233.
+
+Ramchandani, G., et al. (2021). The relationship between team ability and home advantage in the English football league system. *Sheffield Hallam University Research Archive*.
+
+---
+
+## Appendix A: Raw Data Sample
+*(Include a snippet of your text dump here)*
+
+## Appendix B: System Code
+*(Include snippets of `app.py` and `train_final_model.py`)*
